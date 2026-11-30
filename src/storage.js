@@ -17,7 +17,7 @@ export const DEFAULT_SHOP_PROFILE = {
 
 /**
  * 3 realistic pre-loaded sample vehicle/appliance histories
- * so judges can immediately test voice history lookup & recent bills.
+ * so the prototype is immediately testable with voice history lookup & recent bills.
  */
 export const PRELOADED_SAMPLE_BILLS = [
   {

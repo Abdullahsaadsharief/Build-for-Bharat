@@ -903,7 +903,7 @@ el.btnBtToggle.addEventListener('click', () => {
   showToast(state.shop.handsFreeMode ? 'Bluetooth Headset Hands-Free ON (Spacebar triggers)' : 'Hands-Free OFF');
 });
 
-// Loud Garage Mode toggle (also simulates sustained ambient garage noise for judges)
+// Loud Garage Mode toggle (simulates sustained ambient garage noise for press-and-hold mode)
 el.btnNoiseToggle.addEventListener('click', () => {
   const next = !state.noisyMode;
   waveformMonitor.setSimulatedNoise(next);
@@ -969,7 +969,7 @@ el.btnAmberKeypad.addEventListener('click', () => {
   if (state.lowConfidenceTarget) openNumericKeypad(state.lowConfidenceTarget);
 });
 
-// Judge Demo Button: Simulates 2 consecutive speech recognition failures -> plays soft tone -> opens keypad!
+// Simulates 2 consecutive speech recognition failures -> plays soft tone -> opens keypad
 el.btnAmberSimFail.addEventListener('click', async () => {
   if (!state.lowConfidenceTarget) return;
   state.listenPurpose = 'amber_price';

@@ -5,7 +5,7 @@
  *  - Phonetic repair terms (two-wheeler, electrical, AC/appliance)
  *  - Vehicle/appliance models
  *  - Voice commands (confirm, edit, delete, add, history lookup)
- *  - Judge-ready Demo Voice Presets
+ *  - Demo Voice Presets (English, Hinglish, Kanglish, Tanglish)
  */
 
 export const NATIVE_DIGIT_MAP = {
@@ -233,7 +233,7 @@ export const LANGUAGE_MARKERS = {
 };
 
 /**
- * One-click Demo Voice Presets for judges testing without a microphone
+ * One-click Demo Voice Presets for testing without a microphone
  */
 export const DEMO_VOICE_PRESETS = [
   {

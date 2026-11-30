@@ -15,7 +15,7 @@ BolBill turns a 5-minute typing chore that mechanics always skip into a **10-sec
 No `.env` file, no API keys, and no `npm install` required.
 
 ```bash
-# Option 1 (Recommended for Judges): Start with Docker Compose
+# Option 1 (Recommended): Start with Docker Compose
 docker compose up --build
 # Open http://localhost:3000
 ```
@@ -72,9 +72,10 @@ npm test
 ├── styles.css              # Sunlight-readable, high-contrast industrial UI (56px+ tap targets)
 ├── manifest.json           # Web app manifest (PWA-ready for Android)
 ├── server.mjs              # Zero-dependency Node.js local static server
+├── Dockerfile              # Container image definition (zero npm install / zero API keys)
+├── docker-compose.yml      # One-command container startup on port 3000
 ├── pitch-deck.html         # 7-slide 16:9 widescreen Pitch Deck (source for BolBill_Pitch_Deck.pdf)
-├── BolBill_Pitch_Deck.pdf  # Print-ready PDF pitch deck for Round 2 submission
-├── DEMO_SCRIPT.md          # Timed ≤ 3:00 YouTube demo walkthrough script
+├── BolBill_Pitch_Deck.pdf  # Pitch deck PDF
 ├── src/
 │   ├── dictionaries.js     # Hinglish/Kanglish/Tanglish numbers, phonetic repair slang & Demo Presets
 │   ├── parser.js           # Deterministic NLP parser, surgical voice edits & intent classifier
