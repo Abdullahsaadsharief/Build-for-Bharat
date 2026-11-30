@@ -1,0 +1,23 @@
+{
+  "name": "bolbill",
+  "version": "1.0.0",
+  "description": "BolBill — Voice-first billing and service-log assistant for repair technicians in India (Build for Bharat Round 2)",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "voice-first",
+    "india",
+    "upi",
+    "whatsapp",
+    "hinglish",
+    "kanglish",
+    "tanglish",
+    "web-speech-api",
+    "build-for-bharat"
+  ],
+  "license": "MIT"
+}

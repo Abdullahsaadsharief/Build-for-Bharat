@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>BolBill — Voice-First Billing for Bharat's Technicians</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="desktop-stage">
+    <!-- Main Mobile-First BolBill App Shell -->
+    <div id="app" class="app-shell">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+              <rect width="36" height="36" rx="10" fill="#EA580C"/>
+              <path d="M18 8a4 4 0 0 1 4 4v6a4 4 0 1 1-8 0v-6a4 4 0 0 1 4-4Z" fill="#FFFFFF"/>
+              <path d="M11 17.5a7 7 0 0 0 14 0M18 24.5V28M14 28h8" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>BolBill</h1>
+            <span id="header-shop-name" class="shop-subtitle">Sharma Auto &amp; Repair Works</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="btn-sunlight" class="icon-pill" type="button" title="Toggle Outdoor High-Contrast Sunlight Mode" aria-pressed="false">
+            <span class="pill-ico" aria-hidden="true">☀</span>
+            <span class="pill-label">Sun</span>
+          </button>
+          <button id="btn-settings" class="icon-pill" type="button" title="Shop Profile &amp; UPI Settings" aria-label="Shop Settings">
+            <span class="pill-ico" aria-hidden="true">⚙</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Noisy Environment Banner (shown on sustained noise or simulated garage noise) -->
+      <div id="noise-banner" class="noise-banner hidden" role="status" aria-live="polite">
+        <div class="noise-banner-left">
+          <span class="noise-dot" aria-hidden="true"></span>
+          <span><strong>Noisy environment — speak closer</strong></span>
+        </div>
+        <span class="noise-badge">Press &amp; Hold On</span>
+      </div>
+
+      <!-- Spoken Reply Caption Bar (shows every <= 10-word TTS confirmation visually too) -->
+      <div id="tts-bar" class="tts-bar hidden" role="status" aria-live="polite">
+        <button id="btn-replay-tts" class="tts-speaker-btn" type="button" aria-label="Replay voice reply">🔊</button>
+        <p id="tts-caption" class="tts-caption"></p>
+      </div>
+
+      <!-- Toast Feedback Banner -->
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- Main Screen Viewport -->
+      <main class="screen-container">
+        <!-- ================= SCREEN 1: MIC HOME ================= -->
+        <section id="view-home" class="screen active" aria-label="Mic Home">
+          <!-- Hands-Free & Environment Strip -->
+          <div class="quick-toggles">
+            <button id="btn-bt-toggle" class="toggle-chip active" type="button" aria-pressed="true">
+              <span class="chip-dot"></span>
+              <span>🎧 Bluetooth Hands-Free</span>
+            </button>
+            <button id="btn-noise-toggle" class="toggle-chip" type="button" aria-pressed="false">
+              <span>🔊 Loud Garage Mode</span>
+            </button>
+          </div>
+
+          <!-- Language Mix Selector -->
+          <div class="lang-strip" role="group" aria-label="Language Mix">
+            <button class="lang-pill active" data-lang="hinglish" type="button">Hinglish</button>
+            <button class="lang-pill" data-lang="kanglish" type="button">Kanglish</button>
+            <button class="lang-pill" data-lang="tanglish" type="button">Tanglish</button>
+            <button class="lang-pill" data-lang="english" type="button">English</button>
+            <button class="lang-pill" data-lang="hindi" type="button">हिन्दी</button>
+          </div>
+
+          <!-- Hero Voice Capture Stage -->
+          <div class="voice-stage">
+            <!-- Live Animated Audio Waveform -->
+            <div id="waveform" class="waveform" aria-hidden="true"></div>
+
+            <!-- Giant 140px Centered Circular Mic Button -->
+            <div class="mic-ring-wrap">
+              <div id="mic-pulse-ring" class="mic-pulse-ring"></div>
+              <button
+                id="btn-main-mic"
+                class="mic-hero-btn"
+                type="button"
+                aria-label="Bolkar Bill Banao — Start Voice Billing"
+              >
+                <svg class="mic-svg" viewBox="0 0 24 24" width="44" height="44" fill="none" aria-hidden="true">
+                  <rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor"/>
+                  <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+                </svg>
+                <span id="mic-btn-label" class="mic-btn-label">Bolkar Bill Banao</span>
+              </button>
+            </div>
+
+            <!-- Listening Status & Silence Countdown -->
+            <div id="listening-status" class="listening-status">
+              <p id="mic-hint" class="mic-hint">
+                Tap once (or press headset / Space) &amp; speak parts + prices
+              </p>
+              <div id="silence-bar-wrap" class="silence-bar-wrap hidden">
+                <div class="silence-label-row">
+                  <span>Auto-parsing after 2s silence...</span>
+                  <button id="btn-finish-now" class="mini-action-btn" type="button">Parse Now</button>
+                </div>
+                <div class="silence-track">
+                  <div id="silence-fill" class="silence-fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Transcript Readout -->
+            <div id="live-transcript-box" class="transcript-box hidden">
+              <span class="transcript-tag">Heard:</span>
+              <p id="live-transcript-text" class="transcript-text"></p>
+            </div>
+          </div>
+
+          <!-- Recent 3 Bills -->
+          <div class="section-block">
+            <div class="section-head">
+              <h2>Recent Bills</h2>
+              <button id="btn-see-all-history" class="link-btn" type="button">See All →</button>
+            </div>
+            <div id="recent-bills-list" class="recent-bills-list"></div>
+          </div>
+
+          <!-- Demo Voice Presets Bar (Judge-friendly one-click test without mic) -->
+          <div class="presets-card">
+            <div class="presets-head">
+              <span class="presets-title">⚡ Demo Voice Presets</span>
+              <span class="presets-sub">1-tap test (no mic needed)</span>
+            </div>
+            <div id="demo-presets-strip" class="presets-strip"></div>
+          </div>
+        </section>
+
+        <!-- ================= SCREEN 2: LIVE BILL PREVIEW ================= -->
+        <section id="view-bill" class="screen" aria-label="Live Bill Preview">
+          <div id="bill-empty-state" class="empty-card hidden">
+            <div class="empty-icon">🧾</div>
+            <h2>No Active Bill Yet</h2>
+            <p>Speak a repair job on Mic Home or tap any Demo Preset to generate an instant itemized bill.</p>
+            <button id="btn-go-mic" class="btn-primary btn-tall" type="button">🎙️ Bolkar Bill Banao</button>
+          </div>
+
+          <div id="bill-active-wrap" class="bill-active-wrap">
+            <!-- Vehicle Plate & Status Card -->
+            <div class="bill-header-card">
+              <div class="bill-id-row">
+                <div id="bill-plate" class="number-plate">
+                  <span class="plate-ind">IND</span>
+                  <span id="bill-plate-text">KA 06 AB 1234</span>
+                </div>
+                <span id="bill-lock-badge" class="status-badge draft">Draft</span>
+              </div>
+
+              <div class="bill-meta-row">
+                <div>
+                  <h2 id="bill-model-title" class="bill-model-title">Honda Activa</h2>
+                  <p id="bill-invoice-meta" class="bill-invoice-meta">Invoice #BB-0001 · Hinglish</p>
+                </div>
+                <span id="bill-next-service-pill" class="service-due-pill">🔔 Next: 3000 km</span>
+              </div>
+            </div>
+
+            <!-- Amber Low-Confidence / Missing Price Follow-Up Prompt -->
+            <div id="amber-alert-card" class="amber-alert-card hidden" role="alert">
+              <div class="amber-top">
+                <span class="amber-icon">⚠️</span>
+                <div>
+                  <strong id="amber-title">Price missing for Front Brake Shoe</strong>
+                  <p id="amber-question" class="amber-question">"Front Brake Shoe ka price kitna hai?"</p>
+                </div>
+              </div>
+              <div class="amber-actions">
+                <button id="btn-amber-speak" class="btn-amber-primary" type="button">🎙️ Speak Price</button>
+                <button id="btn-amber-keypad" class="btn-amber-outline" type="button">🔢 Keypad</button>
+                <button id="btn-amber-sim-fail" class="btn-amber-ghost" type="button" title="Demonstrate 2x speech fail auto-keypad fallback">Sim 2× Fail</button>
+              </div>
+              <p id="amber-fail-note" class="amber-fail-note">Voice attempts left before keypad popup: 2</p>
+            </div>
+
+            <!-- Itemized Bill Card -->
+            <div class="invoice-card">
+              <div class="invoice-card-head">
+                <span>Item / Spare Part</span>
+                <span>Amount (₹)</span>
+              </div>
+
+              <ul id="bill-items-list" class="bill-items-list"></ul>
+
+              <div id="bill-labour-row" class="bill-row labour-row">
+                <div class="bill-row-left">
+                  <span class="row-title">Labour Charges</span>
+                  <span class="row-sub">Mechanic / Technician fee</span>
+                </div>
+                <div class="bill-row-right">
+                  <span id="bill-labour-val" class="row-price">₹200</span>
+                </div>
+              </div>
+
+              <div class="bill-total-bar">
+                <div>
+                  <span class="total-label">TOTAL PAYABLE</span>
+                  <span id="bill-item-count" class="total-sub">3 lines</span>
+                </div>
+                <span id="bill-total-amount" class="total-amount">₹930</span>
+              </div>
+            </div>
+
+            <!-- Voice Edit & Confirm Controls -->
+            <div id="bill-voice-controls" class="bill-controls-card">
+              <div class="bill-control-row">
+                <button id="btn-bill-voice-cmd" class="btn-voice-action" type="button">
+                  <span>🎙️</span>
+                  <span id="btn-bill-voice-label">Speak Edit or "Haan, Bhej Do"</span>
+                </button>
+                <button id="btn-confirm-lock" class="btn-confirm-lock" type="button">
+                  ✓ Confirm
+                </button>
+              </div>
+              <div id="voice-edit-chips" class="quick-edit-chips">
+                <span class="chips-label">Try voice edit:</span>
+                <button class="edit-demo-chip" data-cmd="Labour 200 nahi, 250 karo" type="button">"Labour 250 karo"</button>
+                <button class="edit-demo-chip" data-cmd="Brake shoe hatao" type="button">"Brake shoe hatao"</button>
+                <button class="edit-demo-chip" data-cmd="Spark plug 180 add karo" type="button">"+ Spark plug 180"</button>
+                <button class="edit-demo-chip confirm-chip" data-cmd="Haan, bhej do" type="button">"Haan, bhej do"</button>
+              </div>
+            </div>
+
+            <!-- Scannable UPI Payment QR Code & WhatsApp Share -->
+            <div class="payment-card">
+              <div class="qr-layout">
+                <div id="upi-qr-box" class="qr-box" aria-label="Dynamic UPI Payment QR Code"></div>
+                <div class="qr-info">
+                  <span class="upi-tag">SCAN &amp; PAY VIA UPI</span>
+                  <strong id="qr-amount-display" class="qr-amount">₹930</strong>
+                  <span id="qr-upi-id" class="qr-upi-id">sharma.garage@upi</span>
+                  <span class="qr-apps">GPay · PhonePe · Paytm · BHIM</span>
+                  <button id="btn-copy-upi" class="btn-subtle-sm" type="button">Copy UPI Link</button>
+                </div>
+              </div>
+
+              <a
+                id="btn-whatsapp-send"
+                class="btn-whatsapp"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2a9.93 9.93 0 0 0-8.48 15.14L2 22l5-1.52A9.94 9.94 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.83-.12-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.78-.37h.56c.18 0 .42-.07.66.5.24.59.83 2.04.9 2.19.08.15.13.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.13.64-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.08.13.08.73-.17 1.41Z"/>
+                </svg>
+                <span>Send on WhatsApp</span>
+              </a>
+
+              <details class="wa-preview-details">
+                <summary>Preview WhatsApp Receipt Message</summary>
+                <pre id="wa-preview-text" class="wa-preview-pre"></pre>
+              </details>
+            </div>
+
+            <!-- Judge Technical Inspector: Extracted JSON & Phonetic Normalizations -->
+            <details class="json-inspector">
+              <summary>🔍 Structured JSON &amp; Phonetic Parser Trace</summary>
+              <div id="norm-badges" class="norm-badges"></div>
+              <pre id="bill-json-pre" class="json-pre"></pre>
+            </details>
+
+            <button id="btn-new-bill" class="btn-outline-tall" type="button">+ New Voice Bill</button>
+          </div>
+        </section>
+
+        <!-- ================= SCREEN 3: HISTORY SEARCH ================= -->
+        <section id="view-history" class="screen" aria-label="History Search">
+          <div class="history-search-bar">
+            <input
+              id="history-search-input"
+              type="search"
+              placeholder="Search KA 06 AB 1234, phone, or Activa..."
+              aria-label="Search vehicle or customer service history"
+            />
+            <button id="btn-history-voice" class="btn-history-mic" type="button" title="Voice History Lookup">
+              🎙️
+            </button>
+          </div>
+
+          <div class="history-quick-row">
+            <span class="chips-label">Voice lookup:</span>
+            <button class="edit-demo-chip" data-history-cmd="KA 06 AB 1234 ka purana bill dikhao" type="button">"KA 06 AB 1234 purana bill"</button>
+            <button class="edit-demo-chip" data-history-cmd="TN 09 CD 7712 last service history" type="button">"TN 09 CD 7712 history"</button>
+          </div>
+
+          <div id="history-groups-list" class="history-groups-list"></div>
+        </section>
+      </main>
+
+      <!-- Bottom 3-Screen Navigation Bar (>= 64px tap targets) -->
+      <nav class="bottom-nav" aria-label="Primary Navigation">
+        <button class="nav-tab active" data-view="home" type="button">
+          <span class="nav-icon" aria-hidden="true">🎙️</span>
+          <span class="nav-label">Mic Home</span>
+        </button>
+        <button class="nav-tab" data-view="bill" type="button">
+          <span class="nav-icon" aria-hidden="true">🧾</span>
+          <span class="nav-label">Live Bill</span>
+          <span id="nav-bill-badge" class="nav-badge hidden">1</span>
+        </button>
+        <button class="nav-tab" data-view="history" type="button">
+          <span class="nav-icon" aria-hidden="true">📂</span>
+          <span class="nav-label">History</span>
+          <span id="nav-history-badge" class="nav-badge muted">3</span>
+        </button>
+      </nav>
+
+      <!-- ================= SINGLE-FIELD NUMERIC KEYPAD MODAL (After 2 Voice Fails) ================= -->
+      <div id="keypad-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="keypad-title">
+        <div class="modal-sheet keypad-sheet">
+          <div class="modal-head">
+            <div>
+              <span class="modal-eyebrow">VOICE FALLBACK · SINGLE FIELD ONLY</span>
+              <h3 id="keypad-title">Front Brake Shoe (₹)</h3>
+            </div>
+            <button id="btn-keypad-close" class="modal-close" type="button" aria-label="Close keypad">✕</button>
+          </div>
+
+          <div class="keypad-display">
+            <span class="keypad-rupee">₹</span>
+            <span id="keypad-value" class="keypad-value">0</span>
+          </div>
+
+          <div class="keypad-grid" role="group" aria-label="Numeric Keypad">
+            <button class="kp-key" data-key="1" type="button">1</button>
+            <button class="kp-key" data-key="2" type="button">2</button>
+            <button class="kp-key" data-key="3" type="button">3</button>
+            <button class="kp-key" data-key="4" type="button">4</button>
+            <button class="kp-key" data-key="5" type="button">5</button>
+            <button class="kp-key" data-key="6" type="button">6</button>
+            <button class="kp-key" data-key="7" type="button">7</button>
+            <button class="kp-key" data-key="8" type="button">8</button>
+            <button class="kp-key" data-key="9" type="button">9</button>
+            <button class="kp-key kp-util" data-key="clear" type="button">Clear</button>
+            <button class="kp-key" data-key="0" type="button">0</button>
+            <button class="kp-key kp-util" data-key="back" type="button">⌫</button>
+          </div>
+
+          <button id="btn-keypad-save" class="btn-primary btn-tall" type="button">Save Price &amp; Resume Voice</button>
+        </div>
+      </div>
+
+      <!-- ================= SHOP & UPI SETTINGS MODAL ================= -->
+      <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="modal-sheet">
+          <div class="modal-head">
+            <h3 id="settings-title">Shop &amp; UPI Settings</h3>
+            <button id="btn-settings-close" class="modal-close" type="button" aria-label="Close settings">✕</button>
+          </div>
+
+          <form id="settings-form" class="settings-form">
+            <label class="field-group">
+              <span>Shop / Garage Name</span>
+              <input id="input-shop-name" type="text" required placeholder="Sharma Auto &amp; Repair Works" />
+            </label>
+            <label class="field-group">
+              <span>Shop UPI ID (for scannable QR)</span>
+              <input id="input-shop-upi" type="text" required placeholder="sharma.garage@upi" />
+            </label>
+            <button class="btn-primary btn-tall" type="submit">Save Shop Profile</button>
+          </form>
+
+          <hr class="divider" />
+          <button id="btn-reset-samples" class="btn-outline-tall danger" type="button">Reset Pre-loaded Sample History</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop Judge Companion Panel (visible only on wide desktop screens >= 1060px) -->
+    <aside class="desktop-companion" aria-label="BolBill Judge Guide">
+      <div class="companion-badge">BUILD FOR BHARAT · ROUND 2 PROTOTYPE</div>
+      <h2>BolBill</h2>
+      <p class="companion-lead">
+        Voice-first itemized billing, scannable UPI QR, WhatsApp receipt, and service history for India's 4–5M independent mechanics, electricians, and AC technicians.
+      </p>
+
+      <div class="companion-card">
+        <h3>Zero-Key Client-Side Stack</h3>
+        <ul>
+          <li><strong>Web Speech API</strong> (en-IN / hi-IN) + <strong>SpeechSynthesis</strong> (&lt;10-word replies)</li>
+          <li><strong>Deterministic Hinglish / Kanglish / Tanglish parser</strong> — works with zero API keys</li>
+          <li><strong>Pure-JS ISO 18004 QR encoder</strong> — real phone-scannable <code>upi://pay</code> QR codes</li>
+          <li><strong>Pre-filled WhatsApp receipts</strong> (<code>wa.me</code>) + <code>localStorage</code> service history</li>
+        </ul>
+      </div>
+
+      <div class="companion-card">
+        <h3>Try Speaking (or Click Presets)</h3>
+        <div class="companion-sample">
+          <strong>1. Full Hinglish Bill:</strong>
+          <code>"KA 06 AB 1234 Activa, engine oil change saade chaar sau, front brake shoe 280, labour 200, agla service 3000 km baad"</code>
+        </div>
+        <div class="companion-sample">
+          <strong>2. Surgical Voice Edit:</strong>
+          <code>"Labour 200 nahi, 250 karo"</code> or <code>"Brake shoe hatao"</code>
+        </div>
+        <div class="companion-sample">
+          <strong>3. Voice Lock &amp; Share:</strong>
+          <code>"Haan, bhej do"</code> (or Kanglish/Tanglish <code>"Sari"</code>)
+        </div>
+        <div class="companion-sample">
+          <strong>4. History Lookup:</strong>
+          <code>"KA 06 AB 1234 ka purana bill dikhao"</code>
+        </div>
+      </div>
+
+      <div class="companion-footer">
+        <span>Theme: Livelihoods &amp; Small Business</span>
+        <span>·</span>
+        <a href="./pitch-deck.html" target="_blank" rel="noopener">View Pitch Deck →</a>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BolBill — Pitch Deck (Build for Bharat Round 2)</title>
+  <style>
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: #CBD5E1;
+      color: #0F172A;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .slide {
+      width: 13.333in;
+      height: 7.5in;
+      background: #F8FAFC;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 0.44in 0.66in 0.36in;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    @media screen {
+      body {
+        padding: 24px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+      }
+      .slide {
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+        border-radius: 6px;
+      }
+    }
+
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Dark Cover Slide */
+    .slide-cover {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 65%, #271A14 100%);
+      color: #FFFFFF;
+      justify-content: space-between;
+      padding: 0.7in 0.85in 0.55in;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pill-orange {
+      background: rgba(234, 88, 12, 0.2);
+      border: 1.5px solid #FB923C;
+      color: #FDBA74;
+    }
+
+    .pill-navy {
+      background: #0F172A;
+      color: #FDBA74;
+    }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .cover-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .cover-h1 {
+      margin: 0;
+      font-size: 74px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .cover-sub {
+      margin: 18px 0 26px;
+      font-size: 27px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #E2E8F0;
+    }
+
+    .cover-quote {
+      background: rgba(255, 255, 255, 0.07);
+      border-left: 5px solid #EA580C;
+      padding: 16px 20px;
+      border-radius: 0 12px 12px 0;
+      font-size: 18px;
+      line-height: 1.45;
+      color: #F8FAFC;
+    }
+
+    .cover-quote code {
+      display: block;
+      margin-top: 6px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 16px;
+      color: #FDBA74;
+    }
+
+    .phone-preview-card {
+      background: #FFFFFF;
+      color: #0F172A;
+      border-radius: 26px;
+      border: 6px solid #334155;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .phone-top {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .plate-mini {
+      display: inline-flex;
+      border: 2px solid #0F172A;
+      border-radius: 6px;
+      overflow: hidden;
+      font-family: ui-monospace, Consolas, monospace;
+      font-weight: 900;
+      font-size: 14px;
+      background: #FFFFFF;
+      color: #0F172A;
+    }
+
+    .plate-mini span:first-child {
+      background: #1D4ED8;
+      color: #FFFFFF;
+      font-size: 9px;
+      padding: 4px 5px;
+      display: flex;
+      align-items: center;
+    }
+
+    .plate-mini span:last-child {
+      padding: 3px 9px;
+    }
+
+    .mini-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 4px;
+      border-bottom: 1px solid #E2E8F0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .mini-total {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mini-total strong {
+      font-size: 26px;
+      color: #FDBA74;
+    }
+
+    .mini-wa {
+      margin-top: 10px;
+      background: #16A34A;
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .cover-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 16px;
+      font-size: 15px;
+      color: #CBD5E1;
+    }
+
+    /* Standard Slide Header & Footer */
+    .slide-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      border-bottom: 2.5px solid #E2E8F0;
+      padding-bottom: 11px;
+      margin-bottom: 18px;
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #EA580C;
+      margin-bottom: 3px;
+    }
+
+    .slide-title {
+      margin: 0;
+      font-size: 31px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: #0F172A;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .slide-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1.5px solid #E2E8F0;
+      padding-top: 9px;
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748B;
+      flex-shrink: 0;
+    }
+
+    /* Layout Components */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      border-radius: 15px;
+      padding: 16px 19px;
+    }
+
+    .card-dark {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+
+    .card-orange {
+      background: #FFF7ED;
+      border-color: #FB923C;
+    }
+
+    .card-amber {
+      background: #FEF3C7;
+      border-color: #D97706;
+    }
+
+    .card-green {
+      background: #F0FDF4;
+      border-color: #22C55E;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18.5px;
+      font-weight: 800;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.44;
+      color: #334155;
+    }
+
+    .card-dark p {
+      color: #CBD5E1;
+    }
+
+    .stat-big {
+      font-size: 44px;
+      font-weight: 900;
+      line-height: 1;
+      color: #EA580C;
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-dark .stat-big {
+      color: #FDBA74;
+    }
+
+    .stat-label {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 4px;
+    }
+
+    .card-dark .stat-label {
+      color: #FFFFFF;
+    }
+
+    .clean-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 14.2px;
+      line-height: 1.4;
+      color: #1E293B;
+    }
+
+    .card-dark .clean-list {
+      color: #E2E8F0;
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #EA580C;
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .code-pill {
+      display: block;
+      margin-top: 10px;
+      background: #F1F5F9;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.4;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #FFFFFF;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #CBD5E1;
+      font-size: 13.8px;
+    }
+
+    .compare-table th {
+      background: #0F172A;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 800;
+    }
+
+    .compare-table td {
+      padding: 9px 14px;
+      border-bottom: 1.5px solid #E2E8F0;
+      vertical-align: top;
+      line-height: 1.36;
+    }
+
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge-inline {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #FFEDD5;
+      color: #9A3412;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= SLIDE 1: COVER ================= -->
+  <section class="slide slide-cover">
+    <div class="cover-top">
+      <span class="pill-tag pill-orange">Build for Bharat · Round 2 Prototype</span>
+      <span class="pill-tag" style="background:rgba(255,255,255,0.1);color:#E2E8F0;">Theme: Livelihoods &amp; Small Business</span>
+    </div>
+
+    <div class="cover-grid">
+      <div>
+        <div class="cover-brand">
+          <svg viewBox="0 0 48 48" width="58" height="58" fill="none">
+            <rect width="48" height="48" rx="14" fill="#EA580C"/>
+            <path d="M24 10a5.5 5.5 0 0 1 5.5 5.5v8a5.5 5.5 0 1 1-11 0v-8A5.5 5.5 0 0 1 24 10Z" fill="#FFFFFF"/>
+            <path d="M14.5 23.5a9.5 9.5 0 0 0 19 0M24 33v5M18.5 38h11" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+          <h1 class="cover-h1">BolBill</h1>
+        </div>
+        <p class="cover-sub">
+          Voice-first itemized billing, scannable UPI QR &amp; service history for Bharat's repair economy.
+        </p>
+        <div class="cover-quote">
+          One 10-second spoken habit replaces typing English forms with oily hands:
+          <code>"KA 06 AB 1234 Activa, engine oil saade chaar sau, front brake shoe 280, labour 200, agla service 3000 km baad."</code>
+        </div>
+      </div>
+
+      <div class="phone-preview-card">
+        <div class="phone-top">
+          <div>
+            <div style="font-size:15px;font-weight:900;">BolBill</div>
+            <div style="font-size:11px;color:#94A3B8;">Sharma Auto &amp; Repair Works</div>
+          </div>
+          <span style="background:#DCFCE7;color:#166534;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;">🔒 Locked</span>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div class="plate-mini"><span>IND</span><span>KA 06 AB 1234</span></div>
+          <span style="font-size:12px;font-weight:800;color:#1E40AF;background:#EFF6FF;padding:4px 8px;border-radius:999px;">🔔 Next: 3000 km</span>
+        </div>
+
+        <div class="mini-row"><span>Engine Oil Change</span><span>₹450</span></div>
+        <div class="mini-row"><span>Front Brake Shoe</span><span>₹280</span></div>
+        <div class="mini-row" style="border-bottom:none;"><span>Labour Charges</span><span>₹200</span></div>
+
+        <div class="mini-total">
+          <div>
+            <div style="font-size:10px;color:#94A3B8;font-weight:800;letter-spacing:0.06em;">UPI QR · TOTAL</div>
+            <div style="font-size:12px;color:#CBD5E1;">sharma.garage@upi</div>
+          </div>
+          <strong>₹930</strong>
+        </div>
+
+        <div class="mini-wa">Send Itemized Receipt on WhatsApp →</div>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <div><strong>Abdullah Saad Sharief</strong> · Solo Builder · abdullah.bin.sharief@gmail.com</div>
+      <div>100% Working Prototype · Zero API Keys Required</div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 2: THE PROBLEM ================= -->
+  <section class="slide">
+    <div class="slide-head">
+      <div>
+        <div class="eyebrow">01 · The Problem</div>
+        <h2 class="slide-title">Verbal Totals Destroy Trust &amp; Repeat Business Every Day</h2>
+      </div>
+      <span class="pill-tag pill-navy">6–12x Daily Pain</span>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="card card-amber">
+          <h3>Today's Reality on the Shop Floor</h3>
+          <p style="font-size:17px;color:#78350F;font-weight:600;margin-bottom:14px;">
+            "950 rupees ho gaya, bhaiya." — no itemized breakdown, no warranty trail, no next-service reminder.
+          </p>
+          <ul class="clean-list" style="color:#78350F;">
+            <li><strong>Price disputes &amp; bargaining:</strong> Customers question lump-sum verbal quotes without part-level visibility.</li>
+            <li><strong>Zero service memory:</strong> Neither mechanic nor customer knows which parts were replaced 3 months ago — pushing customers to pricey authorized service centers.</li>
+            <li><strong>Delayed cash / unverified income:</strong> No instant UPI amount lock and zero income records for shop owners.</li>
+          </ul>
+        </div>
+
+        <div class="card card-dark">
+          <h3>Why Typing Billing Apps Always Fail</h3>
+          <p style="margin-bottom:14px;">
+            Existing SME billing apps (Vyapar, Khatabook, Zoho) are built for clean desks — not roadside repair bays.
+          </p>
+          <ul class="clean-list">
+            <li><strong>Hands covered in grease, oil &amp; dust:</strong> Mechanics refuse to wash hands 10 times a day just to type invoices.</li>
+            <li><strong>English spare-part keyboard friction:</strong> Speaking <em>"front brake shoe"</em> or <em>"capacitor"</em> takes 1 second; spelling it on a tiny phone keyboard takes minutes.</li>
+            <li><strong>Result:</strong> Typing-based billing apps get abandoned within days. <strong>Voice is the only usable interface.</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card card-orange" style="display:flex;align-items:center;justify-content:space-between;padding:16px 24px;">
+        <div style="font-size:18px;font-weight:800;color:#9A3412;">
+          BolBill shifts billing from a 5-minute chore nobody does → a 10-second spoken habit right beside the scooter or AC unit.
+        </div>
+        <span style="background:#EA580C;color:#FFFFFF;padding:8px 14px;border-radius:10px;font-weight:900;font-size:14px;white-space:nowrap;">Voice-First ≠ Voice Add-On</span>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>BolBill · Build for Bharat Round 2</span>
+      <span>Slide 2 / 7</span>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 3: TARGET USERS ================= -->
+  <section class="slide">
+    <div class="slide-head">
+      <div>
+        <div class="eyebrow">02 · Target Users</div>
+        <h2 class="slide-title">4–5 Million Informal Repair Technicians Across Tier 1–3 India</h2>
+      </div>
+      <span class="pill-tag pill-navy">Hinglish · Kanglish · Tanglish</span>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-3" style="margin-bottom:22px;">
+        <div class="card card-dark">
+          <div class="stat-big">4–5M</div>
+          <div class="stat-label">Primary Beneficiaries</div>
+          <p>Independent two-wheeler mechanics, roadside garage owners, local electricians &amp; home-service AC technicians.</p>
+        </div>
+        <div class="card">
+          <div class="stat-big">250M+</div>
+          <div class="stat-label">Two-Wheelers &amp; Households Served</div>
+          <p>Everyday Indian customers who rely on neighborhood technicians but get zero written service records today.</p>
+        </div>
+        <div class="card">
+          <div class="stat-big">6–12×</div>
+          <div class="stat-label">Daily Billing Frequency</div>
+          <p>High-frequency repeat habit — every completed repair beside a lifted scooter or customer AC unit.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>🛵 Roadside Two-Wheeler Mechanics</h3>
+          <p><strong>Setting:</strong> Noisy street-side bay in bright sunlight, greasy fingers, budget Android phone + ₹400 Bluetooth earpiece.</p>
+          <span class="code-pill">"KA 06 AB 1234 Activa, oil change saade chaar sau, brake su 280..."</span>
+        </div>
+
+        <div class="card">
+          <h3>❄️ Home-Service AC Technicians</h3>
+          <p><strong>Setting:</strong> Standing on a ladder inside a customer's apartment, carrying manifold gauges &amp; capacitor spares.</p>
+          <span class="code-pill">"TN 09 CD 7712 Split AC, gas refil aayiram, capacitor munnooru..."</span>
+        </div>
+
+        <div class="card">
+          <h3>⚡ Neighborhood Electricians</h3>
+          <p><strong>Setting:</strong> Wrapping up MCB / fan / geyser repairs across 8–10 homes a day; needs instant UPI settlement &amp; WhatsApp proof.</p>
+          <span class="code-pill">"MCB switch 350, wiring repair do sau pachas, labour 200..."</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>BolBill · Build for Bharat Round 2</span>
+      <span>Slide 3 / 7</span>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 4: HOW IT WORKS ================= -->
+  <section class="slide">
+    <div class="slide-head">
+      <div>
+        <div class="eyebrow">03 · Working Prototype Flow</div>
+        <h2 class="slide-title">One End-to-End Voice Flow — 10 Seconds from Speech to UPI + WhatsApp</h2>
+      </div>
+      <span class="pill-tag pill-navy">3-Screen Mobile Web App</span>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-4" style="margin-bottom:22px;">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Single-Tap / Headset</h3>
+          <p>Tap one giant <strong>140px</strong> circular mic button (<em>"Bolkar Bill Banao"</em>) or press a Bluetooth earpiece button. Rising chime plays.</p>
+        </div>
+
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Code-Mixed Dictation</h3>
+          <p>Speak naturally in Hinglish, Kanglish, or Tanglish. After <strong>2s of silence</strong>, BolBill parses parts, Indian numbers, labour &amp; next service.</p>
+        </div>
+
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>3-Sec Voice Confirm</h3>
+          <p>Reads back under 10 words: <em>"Activa 1234, 3 items, total 930 rupees. Confirm karein?"</em> Supports surgical voice edits without re-recording.</p>
+        </div>
+
+        <div class="card card-green">
+          <div class="step-num" style="background:#16A34A;">4</div>
+          <h3>"Haan, Bhej Do"</h3>
+          <p>Locks bill, renders a <strong>scannable UPI QR</strong> (<code>upi://pay</code>), saves to vehicle history, and opens pre-filled <strong>WhatsApp</strong> receipt.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card card-orange">
+          <h3>Screen 1 · Mic Home</h3>
+          <p>Live animated audio waveform, Bluetooth hands-free toggle, Loud Garage Mode, Last 3 Recent Bills, and 1-tap Demo Voice Presets.</p>
+        </div>
+        <div class="card card-orange">
+          <h3>Screen 2 · Live Bill Preview</h3>
+          <p>Large bold itemized rows (56px+ targets), amber low-confidence alerts, live ISO-18004 UPI QR code, green WhatsApp share, and JSON trace.</p>
+        </div>
+        <div class="card card-orange">
+          <h3>Screen 3 · Voice History</h3>
+          <p>Grouped by vehicle plate or phone. Say <em>"KA 06 AB 1234 ka purana bill dikhao"</em> → filters &amp; reads last visit date + replaced parts aloud.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>BolBill · Build for Bharat Round 2</span>
+      <span>Slide 4 / 7</span>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 5: REAL-WORLD VOICE RESILIENCE ================= -->
+  <section class="slide">
+    <div class="slide-head">
+      <div>
+        <div class="eyebrow">04 · Built for Noisy Garages</div>
+        <h2 class="slide-title">Handling Noise, Accents, Code-Mixing &amp; Misheard Inputs Gracefully</h2>
+      </div>
+      <span class="pill-tag pill-navy">Verified in 12/12 Unit Tests</span>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>🔊 Workshop Noise Protection</h3>
+          <p style="margin-bottom:10px;">Roadside bays have revving engines, horns, and air compressors.</p>
+          <ul class="clean-list">
+            <li>Live Web Audio RMS monitor detects sustained noise → shows <strong>"Noisy environment — speak closer"</strong> banner and switches to <strong>Press-and-Hold</strong> fallback.</li>
+            <li>Ignores brief non-speech bursts shorter than <strong>0.6 seconds</strong> (horn honks / dropped tools).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>🗣️ Code-Mixed Domain Dictionary</h3>
+          <p style="margin-bottom:10px;">Normalizes Indian accents, regional numbers, and native scripts before populating the bill:</p>
+          <ul class="clean-list">
+            <li><code>"saade chaar sau"</code> → <strong>₹450</strong> · <code>"nooru aivathu"</code> → <strong>₹150</strong> · <code>"aayiram"</code> → <strong>₹1000</strong></li>
+            <li><code>"spak plag"</code> → <strong>Spark Plug</strong> · <code>"brake su"</code> → <strong>Brake Shoe</strong> · <code>"gas refil"</code> → <strong>AC Gas Refill</strong></li>
+          </ul>
+        </div>
+
+        <div class="card card-amber">
+          <h3>⚠️ Missing / Low-Confidence Fields</h3>
+          <p style="margin-bottom:10px;"><strong>Zero silent guessing.</strong> Financial accuracy builds mechanic trust.</p>
+          <ul class="clean-list" style="color:#78350F;">
+            <li>Unpriced or implausible items highlight in high-contrast <strong>Amber</strong>.</li>
+            <li>BolBill asks one targeted question aloud: <em>"Front Brake Shoe ka price kitna hai?"</em> and fills only that row.</li>
+          </ul>
+        </div>
+
+        <div class="card card-dark">
+          <h3>🔢 2× Failure → Single-Field Keypad</h3>
+          <p style="margin-bottom:10px;">Keeps the workflow voice-first even when speech fails on one stubborn number.</p>
+          <ul class="clean-list">
+            <li>If recognition fails <strong>twice</strong> on the same field, BolBill plays a soft tone and opens an oversized <strong>62px numeric keypad</strong> for <strong>that single field only</strong>.</li>
+            <li>Surgical voice edits (<em>"Labour 200 nahi, 250 karo"</em>) update one field without re-recording.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>BolBill · Build for Bharat Round 2</span>
+      <span>Slide 5 / 7</span>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 6: WHAT IT DEPENDS ON ================= -->
+  <section class="slide">
+    <div class="slide-head">
+      <div>
+        <div class="eyebrow">05 · What It Depends On</div>
+        <h2 class="slide-title">Zero-Key Prototype Today → Resilient Production Stack for Bharat</h2>
+      </div>
+      <span class="pill-tag pill-navy">Dependencies &amp; Architecture</span>
+    </div>
+
+    <div class="slide-body">
+      <table class="compare-table" style="margin-bottom:20px;">
+        <thead>
+          <tr>
+            <th style="width:20%;">Layer</th>
+            <th style="width:38%;">Working Round 2 Prototype (Today · Zero Keys)</th>
+            <th style="width:42%;">Production Scale Dependencies (Bharat Rollout)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Speech Input (ASR)</strong></td>
+            <td>Browser Web Speech API (<code>en-IN</code> / <code>hi-IN</code>) + Web Audio noise monitor &amp; 2s silence timer.</td>
+            <td>Noise-robust Indic ASR (AI4Bharat IndicConformer / Whisper fine-tuned on noisy workshop code-mixed Hinglish/Kanglish/Tanglish) + push-to-talk VAD.</td>
+          </tr>
+          <tr>
+            <td><strong>Parsing &amp; NLU</strong></td>
+            <td>Deterministic local regex + Indian number &amp; phonetic repair dictionary (works 100% offline).</td>
+            <td>Hybrid edge-first deterministic parser (instant, ₹0 cost) with lightweight Indic LLM fallback only for unseen spare-part descriptions.</td>
+          </tr>
+          <tr>
+            <td><strong>Payments &amp; Messaging</strong></td>
+            <td>Pure-JS ISO-18004 <code>upi://pay</code> dynamic QR generator + <code>wa.me</code> pre-filled WhatsApp share.</td>
+            <td>Existing NPCI UPI rails (zero new onboarding) + WhatsApp Business Cloud API for automated 90-day next-service reminders.</td>
+          </tr>
+          <tr>
+            <td><strong>Device &amp; Connectivity</strong></td>
+            <td>Mobile-first PWA (56px+ sunlight UI) + <code>localStorage</code> vehicle history persistence.</td>
+            <td>Offline-first IndexedDB / Android TWA wrapper on budget ₹8,000 Android phones with intermittent 4G; background cloud sync for income ledger.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-3">
+        <div class="card" style="padding:14px 18px;">
+          <span class="badge-inline">CRITICAL DEPENDENCY 1</span>
+          <p style="margin-top:6px;"><strong>HTTPS &amp; Budget Android Mic Quality:</strong> Web Speech / Android mic reliability with ₹400 Bluetooth neckbands.</p>
+        </div>
+        <div class="card" style="padding:14px 18px;">
+          <span class="badge-inline">CRITICAL DEPENDENCY 2</span>
+          <p style="margin-top:6px;"><strong>WhatsApp Ubiquity:</strong> Customers already live on WhatsApp — zero customer app download required.</p>
+        </div>
+        <div class="card" style="padding:14px 18px;">
+          <span class="badge-inline">CRITICAL DEPENDENCY 3</span>
+          <p style="margin-top:6px;"><strong>UPI Ecosystem:</strong> 95%+ Indian mechanics already have a personal or merchant UPI ID ready on Day 1.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>BolBill · Build for Bharat Round 2</span>
+      <span>Slide 6 / 7</span>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 7: LAUNCH PLAN, METRICS & RISKS ================= -->
+  <section class="slide">
+    <div class="slide-head">
+      <div>
+        <div class="eyebrow">06 · Launch Plan &amp; Impact</div>
+        <h2 class="slide-title">90-Day Pilot with 200 Garages, Measurable Targets &amp; Honest Risks</h2>
+      </div>
+      <span class="pill-tag pill-navy">Go-to-Market</span>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-3" style="margin-bottom:20px;">
+        <div class="card card-orange">
+          <h3>Phase 1 · Days 1–30</h3>
+          <p><strong>Seed 50 Garages via Wholesalers</strong></p>
+          <ul class="clean-list" style="margin-top:8px;font-size:14.5px;">
+            <li>Partner with 3 local two-wheeler spare-parts distributors in Bengaluru &amp; Tumakuru (KA-01 / KA-06).</li>
+            <li>Onboard mechanics in 5 mins while picking up oil/brake parts; set up their existing UPI ID.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Phase 2 · Days 31–60</h3>
+          <p><strong>Expand to 200 Mechanics &amp; AC Techs</strong></p>
+          <ul class="clean-list" style="margin-top:8px;font-size:14.5px;">
+            <li>Tune Hinglish/Kanglish/Tanglish dictionary using real misheard workshop logs.</li>
+            <li>Activate automated WhatsApp next-service reminders to trigger first repeat-customer wave.</li>
+          </ul>
+        </div>
+        <div class="card card-green">
+          <h3>Phase 3 · Days 61–90</h3>
+          <p><strong>Prove Repeat Business &amp; Scale</strong></p>
+          <ul class="clean-list" style="margin-top:8px;font-size:14.5px;">
+            <li>Measure repeat visits &amp; daily income summaries.</li>
+            <li>Freemium model: Free voice billing + ₹99/mo Pro for automated reminders &amp; verifiable income PDFs.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-dark">
+          <h3>How We Know It Worked (90-Day Pilot Targets)</h3>
+          <ul class="clean-list">
+            <li><strong style="color:#FDBA74;">60%+ Daily Habit:</strong> Onboarded technicians still create <strong>5+ voice bills/day</strong> after 30 days (vs. typing apps abandoned in week 1).</li>
+            <li><strong style="color:#FDBA74;">80%+ Voice Reliability:</strong> Bills confirmed in <strong>under 20 seconds</strong> without manual keypad corrections.</li>
+            <li><strong style="color:#FDBA74;">25%+ Repeat Visits &amp; &lt;2 min UPI:</strong> Customers return via WhatsApp reminders; embedded UPI QR settles payments within 2 minutes.</li>
+          </ul>
+        </div>
+
+        <div class="card card-amber">
+          <h3>Key Risks &amp; Concrete Mitigations</h3>
+          <ul class="clean-list" style="color:#78350F;">
+            <li><strong>Roadside Noise Distortion:</strong> Press-and-hold fallback, 0.6s burst filtering, amber verification, and 2-fail single-field keypad prevent silent wrong totals.</li>
+            <li><strong>Tax / Margin Hesitation:</strong> Mechanics control granularity (e.g., bundling <em>"General Service 450"</em> instead of raw part cost) and bills stay local-first until shared — emphasizing faster UPI settlement &amp; repeat customers over accounting bureaucracy.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>BolBill · Voice-First Billing for Bharat's Repair Economy · Abdullah Saad Sharief</span>
+      <span>Slide 7 / 7</span>
+    </div>
+  </section>
+
+</body>
+</html>
