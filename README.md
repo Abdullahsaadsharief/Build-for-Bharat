@@ -10,12 +10,18 @@ BolBill turns a 5-minute typing chore that mechanics always skip into a **10-sec
 
 ---
 
-## Quick Start (2 Commands, Zero Secret Keys)
+## Quick Start (One Command — Zero Secret Keys)
 
 No `.env` file, no API keys, and no `npm install` required.
 
 ```bash
-# Option 1: Start local server with Node.js (v18+)
+# Option 1 (Recommended for Judges): Start with Docker Compose
+docker compose up --build
+# Open http://localhost:3000
+```
+
+```bash
+# Option 2: Start directly with Node.js (v18+)
 npm start
 # Open http://localhost:3000 in Chrome or Edge
 ```

@@ -1,0 +1,8 @@
+.git
+.gitignore
+node_modules
+BolBill_Pitch_Deck.pdf
+DEMO_SCRIPT.md
+README.md
+tests
+*.log

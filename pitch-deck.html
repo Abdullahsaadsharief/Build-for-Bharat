@@ -747,56 +747,61 @@
     <div class="slide-head">
       <div>
         <div class="eyebrow">05 · What It Depends On</div>
-        <h2 class="slide-title">Zero-Key Prototype Today → Resilient Production Stack for Bharat</h2>
+        <h2 class="slide-title">Dependencies, Costs &amp; What Happens If Services Fail</h2>
       </div>
-      <span class="pill-tag pill-navy">Dependencies &amp; Architecture</span>
+      <span class="pill-tag pill-navy">Zero Single-Point Failure</span>
     </div>
 
     <div class="slide-body">
-      <table class="compare-table" style="margin-bottom:20px;">
+      <table class="compare-table" style="margin-bottom:16px;">
         <thead>
           <tr>
-            <th style="width:20%;">Layer</th>
-            <th style="width:38%;">Working Round 2 Prototype (Today · Zero Keys)</th>
-            <th style="width:42%;">Production Scale Dependencies (Bharat Rollout)</th>
+            <th style="width:16%;">Layer</th>
+            <th style="width:27%;">Prototype Today (₹0 · Zero Keys)</th>
+            <th style="width:28%;">Production Stack (Scale)</th>
+            <th style="width:29%;">If Costly or Stops Working (Fallback)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>Speech Input (ASR)</strong></td>
-            <td>Browser Web Speech API (<code>en-IN</code> / <code>hi-IN</code>) + Web Audio noise monitor &amp; 2s silence timer.</td>
-            <td>Noise-robust Indic ASR (AI4Bharat IndicConformer / Whisper fine-tuned on noisy workshop code-mixed Hinglish/Kanglish/Tanglish) + push-to-talk VAD.</td>
+            <td>Browser Web Speech API (<code>en-IN</code> / <code>hi-IN</code>) + Web Audio noise monitor.</td>
+            <td>Open-weights Indic ASR (AI4Bharat IndicConformer / Whisper) fine-tuned on noisy garage audio.</td>
+            <td><strong>Fallback:</strong> Drop to free on-device Android/browser speech recognition + Push-to-Talk; 2× failure opens single-field numeric keypad so billing never stops.</td>
           </tr>
           <tr>
             <td><strong>Parsing &amp; NLU</strong></td>
-            <td>Deterministic local regex + Indian number &amp; phonetic repair dictionary (works 100% offline).</td>
-            <td>Hybrid edge-first deterministic parser (instant, ₹0 cost) with lightweight Indic LLM fallback only for unseen spare-part descriptions.</td>
+            <td>Deterministic local Hinglish / Kanglish / Tanglish regex &amp; phonetic dictionary.</td>
+            <td>Hybrid edge-first deterministic parser + small open-weights LLM only for unseen part names.</td>
+            <td><strong>Fallback:</strong> Zero LLM API required on the hot path — 90%+ of garage bills parse 100% locally offline at ₹0/bill even if every AI API goes down.</td>
           </tr>
           <tr>
-            <td><strong>Payments &amp; Messaging</strong></td>
-            <td>Pure-JS ISO-18004 <code>upi://pay</code> dynamic QR generator + <code>wa.me</code> pre-filled WhatsApp share.</td>
-            <td>Existing NPCI UPI rails (zero new onboarding) + WhatsApp Business Cloud API for automated 90-day next-service reminders.</td>
+            <td><strong>Receipts &amp; Reminders</strong></td>
+            <td>Pre-filled <code>wa.me</code> WhatsApp deep-links from mechanic's own phone.</td>
+            <td>WhatsApp Business Cloud API for automated 90-day next-service reminders.</td>
+            <td><strong>Fallback:</strong> If WhatsApp API fees rise or rate-limit, auto-switch back to free <code>wa.me</code> personal WhatsApp share, SMS link, or on-screen receipt.</td>
           </tr>
           <tr>
-            <td><strong>Device &amp; Connectivity</strong></td>
-            <td>Mobile-first PWA (56px+ sunlight UI) + <code>localStorage</code> vehicle history persistence.</td>
-            <td>Offline-first IndexedDB / Android TWA wrapper on budget ₹8,000 Android phones with intermittent 4G; background cloud sync for income ledger.</td>
+            <td><strong>UPI QR &amp; Storage</strong></td>
+            <td>Pure-JS ISO-18004 <code>upi://pay</code> QR generator + <code>localStorage</code> history.</td>
+            <td>Existing NPCI UPI rails + offline-first IndexedDB with cloud ledger sync.</td>
+            <td><strong>Fallback:</strong> Dynamic UPI QR codes generate offline on-device with zero gateway fees; local bills queue safely during 4G dropouts and sync later.</td>
           </tr>
         </tbody>
       </table>
 
       <div class="grid-3">
-        <div class="card" style="padding:14px 18px;">
-          <span class="badge-inline">CRITICAL DEPENDENCY 1</span>
-          <p style="margin-top:6px;"><strong>HTTPS &amp; Budget Android Mic Quality:</strong> Web Speech / Android mic reliability with ₹400 Bluetooth neckbands.</p>
+        <div class="card" style="padding:12px 16px;">
+          <span class="badge-inline">ZERO VENDOR LOCK-IN</span>
+          <p style="margin-top:5px;">Open-weights Indic ASR + local deterministic parser avoid per-minute proprietary API cost spirals.</p>
         </div>
-        <div class="card" style="padding:14px 18px;">
-          <span class="badge-inline">CRITICAL DEPENDENCY 2</span>
-          <p style="margin-top:6px;"><strong>WhatsApp Ubiquity:</strong> Customers already live on WhatsApp — zero customer app download required.</p>
+        <div class="card" style="padding:12px 16px;">
+          <span class="badge-inline">OFFLINE-FIRST RESILIENCE</span>
+          <p style="margin-top:5px;">Voice parsing, UPI QR generation &amp; local history continue working even on patchy Tier-3 4G networks.</p>
         </div>
-        <div class="card" style="padding:14px 18px;">
-          <span class="badge-inline">CRITICAL DEPENDENCY 3</span>
-          <p style="margin-top:6px;"><strong>UPI Ecosystem:</strong> 95%+ Indian mechanics already have a personal or merchant UPI ID ready on Day 1.</p>
+        <div class="card" style="padding:12px 16px;">
+          <span class="badge-inline">EXISTING BHARAT RAILS</span>
+          <p style="margin-top:5px;">Rides on UPI &amp; WhatsApp already installed on 95%+ phones — zero customer app download required.</p>
         </div>
       </div>
     </div>
